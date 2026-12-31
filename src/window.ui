@@ -1,0 +1,206 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<interface>
+  <requires lib="gtk" version="4.10"/>
+  <requires lib="Adw" version="1.5"/>
+  <object class="AdwApplicationWindow" id="window">
+    <property name="title">GNOME Extended Online Accounts</property>
+    <property name="default-width">530</property>
+    <property name="default-height">640</property>
+    <property name="content">
+      <object class="GtkBox">
+        <property name="orientation">vertical</property>
+        <child>
+          <object class="AdwNavigationView" id="navigation">
+            <property name="vexpand">true</property>
+            <child>
+              <object class="AdwNavigationPage">
+                <property name="title">GNOME Extended Online Accounts</property>
+                <property name="child">
+                  <object class="AdwToolbarView">
+                    <child type="top"><object class="AdwHeaderBar"/></child>
+                    <property name="content">
+                      <object class="AdwPreferencesPage">
+                        <child>
+                          <object class="AdwPreferencesGroup">
+                            <child>
+                              <object class="AdwStatusPage">
+                                <property name="icon-name">goa-account-symbolic</property>
+                                <property name="title">Conectar uma conta</property>
+                                <property name="description">Escolha os serviços que você quer usar nos aplicativos do GNOME.</property>
+                                <property name="vexpand">false</property>
+                                <style><class name="compact"/></style>
+                              </object>
+                            </child>
+                          </object>
+                        </child>
+                        <child>
+                          <object class="AdwPreferencesGroup">
+                            <child>
+                              <object class="AdwActionRow">
+                                <property name="title">Microsoft 365</property>
+                                <property name="subtitle">OneDrive, e-mail, calendário e contatos</property>
+                                <property name="activatable-widget">choose_microsoft</property>
+                                <child type="prefix"><object class="GtkImage"><property name="icon-name">goa-account-ms365</property><property name="pixel-size">32</property></object></child>
+                                <child>
+                                  <object class="GtkButton" id="choose_microsoft">
+                                    <property name="icon-name">go-next-symbolic</property>
+                                    <property name="valign">center</property>
+                                    <property name="action-name">navigation.push</property>
+                                    <property name="action-target">'microsoft'</property>
+                                    <property name="tooltip-text">Configurar Microsoft 365</property>
+                                    <accessibility><property name="label">Configurar Microsoft 365</property></accessibility>
+                                    <style><class name="flat"/></style>
+                                  </object>
+                                </child>
+                              </object>
+                            </child>
+                            <child>
+                              <object class="AdwActionRow">
+                                <property name="title">Proton</property>
+                                <property name="subtitle">Correio, calendário, contatos e Drive</property>
+                                <property name="activatable-widget">choose_proton</property>
+                                <child type="prefix"><object class="GtkImage"><property name="icon-name">folder-remote-symbolic</property><property name="pixel-size">32</property></object></child>
+                                <child>
+                                  <object class="GtkButton" id="choose_proton">
+                                    <property name="icon-name">go-next-symbolic</property>
+                                    <property name="valign">center</property>
+                                    <property name="action-name">navigation.push</property>
+                                    <property name="action-target">'proton'</property>
+                                    <property name="tooltip-text">Configurar Proton</property>
+                                    <accessibility><property name="label">Configurar Proton</property></accessibility>
+                                    <style><class name="flat"/></style>
+                                  </object>
+                                </child>
+                              </object>
+                            </child>
+                          </object>
+                        </child>
+                        <child>
+                          <object class="AdwPreferencesGroup">
+                            <child>
+                              <object class="AdwActionRow" id="settings">
+                                <property name="title">Gerenciar contas no GNOME</property>
+                                <property name="activatable">true</property>
+                                <child><object class="GtkImage"><property name="icon-name">external-link-symbolic</property></object></child>
+                              </object>
+                            </child>
+                          </object>
+                        </child>
+                      </object>
+                    </property>
+                  </object>
+                </property>
+              </object>
+            </child>
+            <child>
+              <object class="AdwNavigationPage">
+                <property name="tag">microsoft</property>
+                <property name="title">Microsoft 365</property>
+                <property name="child">
+                  <object class="AdwToolbarView">
+                    <child type="top"><object class="AdwHeaderBar"/></child>
+                    <property name="content">
+                      <object class="AdwPreferencesPage">
+                        <child>
+                          <object class="AdwPreferencesGroup">
+                            <property name="title">Aplicativo da organização</property>
+                            <property name="description">Informe os identificadores públicos do registro no Microsoft Entra.</property>
+                            <child><object class="AdwEntryRow" id="tenant"><property name="title">ID do diretório (tenant)</property></object></child>
+                            <child><object class="AdwEntryRow" id="client"><property name="title">ID do aplicativo (cliente)</property></object></child>
+                          </object>
+                        </child>
+                        <child>
+                          <object class="AdwPreferencesGroup">
+                            <property name="title">Serviços</property>
+                            <child><object class="AdwSwitchRow" id="files"><property name="title">OneDrive</property><property name="active">true</property></object></child>
+                            <child><object class="AdwSwitchRow" id="mail"><property name="title">E-mail do Outlook</property><property name="active">true</property></object></child>
+                            <child><object class="AdwSwitchRow" id="calendar"><property name="title">Calendário</property><property name="active">true</property></object></child>
+                            <child><object class="AdwSwitchRow" id="contacts"><property name="title">Contatos</property><property name="active">true</property></object></child>
+                          </object>
+                        </child>
+                        <child>
+                          <object class="AdwPreferencesGroup">
+                            <child><object class="AdwSwitchRow" id="device"><property name="title">Usar código de dispositivo</property><property name="subtitle">Se a organização permitir</property></object></child>
+                            <child><object class="AdwSwitchRow" id="reconnect"><property name="title">Reconectar conta existente</property><property name="subtitle">Atualizar o acesso e os serviços selecionados</property></object></child>
+                            <child><object class="GtkButton" id="login"><property name="label">Entrar com a Microsoft</property><property name="margin-top">18</property><property name="halign">center</property><style><class name="pill"/><class name="suggested-action"/></style></object></child>
+                          </object>
+                        </child>
+                      </object>
+                    </property>
+                  </object>
+                </property>
+              </object>
+            </child>
+            <child>
+              <object class="AdwNavigationPage">
+                <property name="tag">proton</property>
+                <property name="title">Proton</property>
+                <property name="child">
+                  <object class="AdwToolbarView">
+                    <child type="top"><object class="AdwHeaderBar"/></child>
+                    <property name="content">
+                      <object class="AdwPreferencesPage" id="proton_page">
+                        <child>
+                          <object class="AdwPreferencesGroup">
+                            <property name="title">Conta Proton</property>
+                            <property name="description">Entre primeiro nos clientes locais. Use a senha gerada pela ponte quando o Evolution solicitar.</property>
+                            <child><object class="AdwComboRow" id="proton_account"><property name="title">Conta</property></object></child>
+                            <child><object class="AdwEntryRow" id="proton_email"><property name="title">Endereço de e-mail</property><property name="input-purpose">email</property></object></child>
+                          </object>
+                        </child>
+                        <child>
+                          <object class="AdwPreferencesGroup">
+                            <property name="title">Serviços</property>
+                            <child><object class="AdwSwitchRow" id="proton_mail"><property name="title">Correio</property><property name="subtitle">Proton Mail Bridge ou ponte IMAP/SMTP em 127.0.0.1</property></object></child>
+                            <child><object class="AdwEntryRow" id="imap"><property name="title">Porta IMAP</property><property name="text">1143</property><property name="input-purpose">digits</property></object></child>
+                            <child><object class="AdwEntryRow" id="smtp"><property name="title">Porta SMTP</property><property name="text">1025</property><property name="input-purpose">digits</property></object></child>
+                            <child><object class="AdwSwitchRow" id="implicit_tls"><property name="title">TLS direto</property><property name="subtitle">Desative para usar STARTTLS</property></object></child>
+                            <child><object class="AdwSwitchRow" id="proton_calendar"><property name="title">Calendário</property><property name="subtitle">Coleção CalDAV da ponte local</property></object></child>
+                            <child><object class="AdwEntryRow" id="caldav"><property name="title">URL do calendário</property><property name="input-purpose">url</property></object></child>
+                            <child><object class="AdwEntryRow" id="calendar_user"><property name="title">Usuário CalDAV (opcional)</property></object></child>
+                            <child><object class="AdwSwitchRow" id="proton_contacts"><property name="title">Contatos</property><property name="subtitle">Agenda CardDAV da ponte local</property></object></child>
+                            <child><object class="AdwEntryRow" id="carddav"><property name="title">URL da agenda</property><property name="input-purpose">url</property></object></child>
+                            <child><object class="AdwEntryRow" id="contacts_user"><property name="title">Usuário CardDAV (opcional)</property></object></child>
+                            <child><object class="AdwSwitchRow" id="proton_files"><property name="title">Arquivos</property><property name="subtitle">Mostrar o Drive no GNOME. Desativar mantém a montagem do cliente.</property></object></child>
+                          </object>
+                        </child>
+                        <child>
+                          <object class="AdwPreferencesGroup">
+                            <child><object class="GtkButton" id="proton_login"><property name="label">Abrir Proton Drive for Linux</property><property name="halign">center</property><style><class name="pill"/></style></object></child>
+                            <child><object class="GtkButton" id="proton_link"><property name="label">Salvar conta Proton</property><property name="margin-top">12</property><property name="halign">center</property><style><class name="pill"/><class name="suggested-action"/></style></object></child>
+                          </object>
+                        </child>
+                      </object>
+                    </property>
+                  </object>
+                </property>
+              </object>
+            </child>
+          </object>
+        </child>
+        <child>
+          <object class="GtkLabel" id="message">
+            <property name="visible">false</property>
+            <property name="wrap">true</property>
+            <property name="wrap-mode">word-char</property>
+            <property name="selectable">true</property>
+            <property name="justify">center</property>
+            <property name="margin-start">18</property>
+            <property name="margin-end">18</property>
+            <property name="margin-bottom">12</property>
+          </object>
+        </child>
+        <child>
+          <object class="GtkBox" id="busy">
+            <property name="visible">false</property>
+            <property name="halign">center</property>
+            <property name="spacing">12</property>
+            <property name="margin-bottom">12</property>
+            <child><object class="GtkSpinner"><property name="spinning">true</property></object></child>
+            <child><object class="GtkButton" id="cancel"><property name="label">Cancelar</property><style><class name="pill"/></style></object></child>
+          </object>
+        </child>
+      </object>
+    </property>
+  </object>
+</interface>

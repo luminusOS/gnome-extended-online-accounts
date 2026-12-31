@@ -1,0 +1,16 @@
+[package]
+name = "geoa"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+gio = "0.22"
+gio-unix = "0.22"
+glib = "0.22"
+geoa-proton = { path = "../proton" }
+libloading = "0.8"
+sha2 = "0.10"

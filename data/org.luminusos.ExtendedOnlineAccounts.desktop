@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=GNOME Extended Online Accounts
+Comment=Connect Microsoft 365 and Proton to GNOME
+Comment[pt_BR]=Conecte o Microsoft 365 e o Proton ao GNOME
+Exec=/usr/libexec/gnome-extended-online-accounts
+Icon=goa-account-symbolic
+Terminal=false
+Categories=GNOME;GTK;Settings;
+Keywords=OneDrive;Outlook;Microsoft;Proton;Drive;
+StartupNotify=true
